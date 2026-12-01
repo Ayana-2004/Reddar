@@ -164,9 +164,12 @@
   margin-bottom: 1.5rem;
 }
 
+/* Same width for both stores (they sized to their text: 166px vs 190px) */
 .store-btn {
   display: inline-flex;
   align-items: center;
+  width: 190px;
+  box-sizing: border-box;
   gap: 0.7rem;
   background: #1a1a1a;
   color: #fff;

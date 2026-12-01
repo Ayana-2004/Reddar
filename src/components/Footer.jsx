@@ -1,4 +1,6 @@
 import { Link } from "react-router-dom";
+import ShareBar from "./ShareBar";
+import { SITE_URL } from "../seo/site";
 import "./Footer.css";
 import faircodelogo from "../assets/Faircode_Logo_Full_Colour.svg";
 import reddarLockup from "../assets/Reddar-red.svg";
@@ -93,6 +95,12 @@ export default function Footer() {
                 Connecting donors, recipients, and hospitals
                 when every second matters.
               </p>
+              <div className="footer-share">
+                <ShareBar
+                  url={`${SITE_URL}/`}
+                  text="REDDAR helps you find blood donors near you, fast. Join India's live donor network:"
+                />
+              </div>
             </div>
 
             <div className="footer-nav">

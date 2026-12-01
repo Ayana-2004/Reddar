@@ -240,7 +240,7 @@
   .hospitals-search-form { width: 100%; }
   .hospitals-input { padding: 0.95rem 1rem; font-size: 1rem; }
   .hospitals-search-btn { padding: 0.95rem 1.2rem; }
-  .hospitals-nearby-btn { width: 100%; }
+  .hospitals-nearby-btn { width: 100%; justify-content: center; }
 }
 .hospitals-error {
   display: flex;

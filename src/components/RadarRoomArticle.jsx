@@ -1,8 +1,9 @@
 import { Link, useParams, useNavigate } from "react-router-dom";
 import { articles } from "./Articles";
 import { articleContent } from "../constants/articleContent";
-import { PLAY_STORE_URL, APP_STORE_URL } from "../seo/site";
+import { PLAY_STORE_URL, APP_STORE_URL, absoluteUrl } from "../seo/site";
 import NoBreakHyphens from "./NoBreakHyphens";
+import ShareBar from "./ShareBar";
 import "./RadarRoomArticle.css";
 
 export default function RadarRoomArticle() {
@@ -39,7 +40,7 @@ export default function RadarRoomArticle() {
       <header className="rra-header">
         <div className="rra-header-inner">
           <span className="rra-tag">{article.tag}</span>
-          <h1 className="rra-title"><NoBreakHyphens>{article.title}</NoBreakHyphens></h1>
+          <h1 className="rra-title"><NoBreakHyphens title>{article.title}</NoBreakHyphens></h1>
           <div className="rra-meta">
             <span className="rra-time">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -66,6 +67,13 @@ export default function RadarRoomArticle() {
             );
             return null;
           })}
+          <div className="rra-share">
+            <ShareBar
+              url={absoluteUrl(`/radar-room/${article.slug}`)}
+              text={`${article.title} | Reddar Room`}
+              label="Share this article"
+            />
+          </div>
         </div>
 
         {/* CTA */}

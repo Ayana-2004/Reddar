@@ -1,0 +1,71 @@
+.share {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.share-label {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(0,0,0,0.55);
+}
+
+.share-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.share-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid rgba(0,0,0,0.15);
+  border-radius: 999px;
+  background: #fff;
+  color: #111111;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.share-btn--main {
+  background: #C41415; /* white text 6.1:1 */
+  border-color: #C41415;
+  color: #fff;
+  font-weight: 600;
+}
+
+.share-btn:focus-visible {
+  outline: 2px solid #FC1819;
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .share-btn:not(.share-btn--main):hover {
+    border-color: #C41415;
+    color: #C41415;
+  }
+}
+
+/* On dark backgrounds */
+.share--dark .share-label { color: rgba(255,255,255,0.7); }
+.share--dark .share-btn:not(.share-btn--main) {
+  background: transparent;
+  border-color: rgba(255,255,255,0.3);
+  color: #fff;
+}
+@media (hover: hover) {
+  .share--dark .share-btn:not(.share-btn--main):hover {
+    border-color: #fff;
+    color: #fff;
+  }
+}

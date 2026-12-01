@@ -136,7 +136,8 @@ export default function Hospitals() {
           <input
             className="hospitals-input"
             type="text"
-            placeholder="Search by hospital name, city or district..."
+            placeholder="Hospital, city or district"
+            aria-label="Search hospitals by name, city or district" /* short hint: the long one was cut off on phones (bug 067) */
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />

@@ -202,11 +202,15 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  /* Impact label drops below the name when the card is narrow, instead of sticking out of it (bug 069) */
+  flex-wrap: wrap;
+  gap: 0.6rem 1rem;
   padding-top: 1.2rem;
   border-top: 1px solid rgba(0,0,0,0.07);
 }
 
 .story-person {
+  min-width: 0;
   display: flex;
   align-items: center;
   gap: 0.75rem;
@@ -246,7 +250,7 @@
   gap: 0.35rem;
   font-size: 0.72rem;
   font-weight: 600;
-  color: #FC1819;
+  color: var(--red-text); /* #FC1819 is 3.97:1 as small text on white */
   letter-spacing: 0.04em;
   text-transform: uppercase;
   white-space: nowrap;
@@ -255,7 +259,7 @@
 .story-impact svg {
   width: 13px;
   height: 13px;
-  stroke: #FC1819;
+  stroke: var(--red-text);
   flex-shrink: 0;
 }
 
@@ -419,7 +423,8 @@
   }
 
   .stories-btn-primary,
-  .stories-btn-outline {
+  .stories-btn-outline,
+  .stories-cta-btns .email-link {
     width: 100%;
     justify-content: center;
   }

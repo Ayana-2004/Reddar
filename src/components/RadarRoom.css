@@ -101,6 +101,12 @@
   color: #FC1819;
 }
 
+/* One line each: "Stay Informed." used to split into "Stay" / "Informed." on phones (bug 037) */
+.rr-hero-line {
+  display: block;
+  white-space: nowrap;
+}
+
 .rr-hero-sub {
   font-size: 1rem;
   color: rgba(255,255,255,0.7);
@@ -339,7 +345,10 @@
   color: #111111;
   line-height: 1.35;
   margin-bottom: 0.8rem;
-  text-wrap: balance; /* even lines, no single word left alone (bug 037) */
+  /* "pretty", not "balance": balance split phrases ("Blood / Donation"). Short words and the
+     last word are kept together in RadarRoom.jsx (NoBreakHyphens title) (bug 037 reopened) */
+  text-wrap: pretty;
+  overflow-wrap: break-word; /* a kept-together phrase may still break rather than overflow */
 }
 
 .rr-card-excerpt {
@@ -497,8 +506,9 @@
 }
 
 @media (max-width: 768px) {
+  /* Scales with the screen so "Stay Informed." fits on one line down to 320px */
   .rr-hero-title {
-    font-size: clamp(2.8rem, 12vw, 5rem);
+    font-size: clamp(2rem, 10vw, 5rem);
   }
 
   .rr-login-cta-inner {

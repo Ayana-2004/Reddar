@@ -135,9 +135,12 @@
   flex-shrink: 0;
 }
 
+/* Labels always left-aligned next to the icon. On phones they inherited the section's
+   centring, so the two buttons' labels started at different points (bug 068) */
 .dl-store-text {
   display: flex;
   flex-direction: column;
+  text-align: left;
 }
 
 .dl-store-text small {
@@ -203,6 +206,10 @@
   text-transform: uppercase;
   color: var(--red-text);
   margin-bottom: 1rem;
+}
+
+.footer-share {
+  margin-top: 1.5rem;
 }
 
 .footer-brand-desc {

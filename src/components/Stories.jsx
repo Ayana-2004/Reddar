@@ -156,7 +156,7 @@ export default function Stories() {
             If REDDAR helped you find blood, or if you donated and saved a life, we want to hear from you. Your story could inspire the next donor.
           </p>
           <div className="stories-cta-btns">
-            <EmailLink email="stories@reddar.in" className="stories-btn-primary">
+            <EmailLink email="stories@reddar.in" subject="My REDDAR story" className="stories-btn-primary">
               Share Your Story
             </EmailLink>
             <button className="stories-btn-outline" onClick={() => navigate("/")}>

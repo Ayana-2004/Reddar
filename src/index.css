@@ -141,7 +141,74 @@ body {
   border-color: var(--red);
   color: var(--red);
 }
-/* "Email address copied" note shown by EmailLink */
+/* EmailLink: menu that opens under an email link (Gmail / Outlook / Copy) */
+.email-link {
+  position: relative;
+  display: inline-block;
+}
+.email-link .email-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  min-width: 260px;
+  padding: 0.4rem;
+  background: #fff;
+  border: 1px solid rgba(0,0,0,0.12);
+  border-radius: 10px;
+  box-shadow: 0 12px 32px rgba(0,0,0,0.18);
+  text-align: left;
+  text-transform: none;
+  letter-spacing: normal;
+  font-family: var(--font-body);
+}
+.email-link .email-menu-title {
+  padding: 0.5rem 0.75rem 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #5F5A55;
+  overflow-wrap: anywhere; /* breaks a long address only when it cannot fit */
+}
+.email-link .email-menu a,
+.email-link .email-menu button {
+  display: block;
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  border: none;
+  border-radius: 6px;
+  background: none;
+  color: #111111;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.email-link .email-menu a:hover,
+.email-link .email-menu button:hover,
+.email-link .email-menu a:focus-visible,
+.email-link .email-menu button:focus-visible {
+  background: rgba(252, 24, 25, 0.08);
+  color: #C41415;
+  outline: none;
+}
+/* Phones: a panel at the bottom of the screen, so it never runs off the side */
+@media (max-width: 600px) {
+  .email-link .email-menu {
+    position: fixed;
+    top: auto;
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    min-width: 0;
+    z-index: 2000;
+  }
+}
+
+/* Note shown by ShareBar ("Link copied") */
 .email-toast {
   position: fixed;
   left: 50%;

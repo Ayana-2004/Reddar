@@ -185,9 +185,14 @@
   flex-wrap: wrap;
 }
 
+/* Both stores the same size: they sized to their text, so Google Play came out wider
+   than App Store (bug 059, reopened; the first fix went to the footer buttons) */
 .store-btn-dark {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  width: 200px;
+  box-sizing: border-box;
   gap: 0.6rem;
   background: rgba(255,255,255,0.06);
   border: 1px solid rgba(255,255,255,0.12);
@@ -201,10 +206,25 @@
   transition: background 0.2s, border-color 0.2s, transform 0.15s;
 }
 
-.store-btn-dark:hover {
-  background: rgba(252, 24, 25,0.15);
-  border-color: rgba(252, 24, 25,0.4);
-  transform: translateY(-2px);
+@media (hover: hover) {
+  .store-btn-dark:hover {
+    background: rgba(252, 24, 25,0.15);
+    border-color: rgba(252, 24, 25,0.4);
+    transform: translateY(-2px);
+  }
+}
+
+/* Phones: stacked, same width */
+@media (max-width: 480px) {
+  .screenshots-store-row {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .store-btn-dark {
+    width: 100%;
+    max-width: 260px;
+  }
 }
 
 /* ── RESPONSIVE ── */

@@ -43,9 +43,9 @@ export default function RadarRoom() {
         <div className="rr-hero-inner">
           <span className="rr-eyebrow">REDDAR ROOM</span>
           <h1 className="rr-hero-title">
-            Learn.<br />
-            <span className="rr-accent">Discover.</span><br />
-            Stay Informed.
+            <span className="rr-hero-line">Learn.</span>
+            <span className="rr-hero-line rr-accent">Discover.</span>
+            <span className="rr-hero-line">Stay Informed.</span>
           </h1>
           <p className="rr-hero-sub">
             Educational content, research, and facts on blood donation, hematology, and health awareness, updated regularly for the REDDAR community.
@@ -103,7 +103,7 @@ export default function RadarRoom() {
                   </div>
                 )}
                 <span className="rr-card-tag">{article.tag}</span>
-                <h3 className="rr-card-title"><NoBreakHyphens>{article.title}</NoBreakHyphens></h3>
+                <h3 className="rr-card-title"><NoBreakHyphens title>{article.title}</NoBreakHyphens></h3>
                 <p className="rr-card-excerpt"><NoBreakHyphens>{article.excerpt}</NoBreakHyphens></p>
                 <div className="rr-card-footer">
                   <span className="rr-card-time">

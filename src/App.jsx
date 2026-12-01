@@ -1,5 +1,5 @@
 import { Routes, Route, useLocation } from 'react-router-dom'
-import { useEffect } from "react"
+import { useEffect, useLayoutEffect } from "react"
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import HowItWorks from "./components/HowItWorks";
@@ -19,10 +19,16 @@ import { contactPage } from './constants/legal';
 import { appPrivacyPolicy, APP_PRIVACY_EFFECTIVE, APP_PRIVACY_UPDATED } from './constants/appPrivacyPolicy';
 
   
+// useLayoutEffect in the browser; plain useEffect during the prerender (no window there)
+const useIsoLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
+
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
   useSeo();
-  useEffect(() => {
+  useIsoLayoutEffect(() => {
+    // Runs before the browser paints the new page. With useEffect the new page was drawn
+    // first at the old scroll position, then jumped to the top: the flash QA saw when
+    // opening a card (bug 038 reopened).
     // Links like "/#faq" (footer) should land on that section, not the top
     // "instant": the page-wide smooth scrolling otherwise animated the new page up
     // from wherever the old one was, which read as a glitch when opening a card (bug 038)
