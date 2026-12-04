@@ -64,7 +64,9 @@
   position: relative;
   z-index: 2;
   text-align: center;
-  max-width: 700px;
+  /* Wide enough for "Stay Informed." at full size: at 700px it spilled out to the right
+     and the three lines were not centred (bug 037). The paragraph keeps its own 520px. */
+  max-width: 1000px;
   padding: 0 2rem;
   animation: rrFadeUp 0.9s ease both;
 }
