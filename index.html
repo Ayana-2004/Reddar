@@ -23,6 +23,31 @@
        navigation by useSeo(); source of truth is src/seo/site.js. -->
   <!--seo-head-->
 
+  <!-- Menu works before the app loads (bug 070). The page is drawn from HTML first and the
+       app takes 2-6s to start on a slow phone; until then a tap on the menu button did nothing.
+       This opens and closes the menu until then, and stops itself once Navbar.jsx sets
+       window.__navReady. -->
+  <script>
+    (function () {
+      function onTap(e) {
+        if (window.__navReady) { document.removeEventListener("click", onTap, true); return; }
+        var t = e.target.closest && e.target.closest(".navbar-hamburger, .navbar-mobile [data-section]");
+        var menu = document.querySelector(".navbar-mobile"), btn = document.querySelector(".navbar-hamburger");
+        if (!t || !menu || !btn) return;
+        var open = t === btn && !menu.classList.contains("navbar-mobile--open");
+        menu.classList.toggle("navbar-mobile--open", open);
+        btn.classList.toggle("open", open);
+        btn.setAttribute("aria-expanded", String(open));
+        if (t !== btn) {
+          var id = t.getAttribute("data-section"), el = document.querySelector(id);
+          if (el && location.pathname === "/") el.scrollIntoView({ behavior: "smooth" });
+          else location.href = "/" + id;
+        }
+      }
+      document.addEventListener("click", onTap, true);
+    })();
+  </script>
+
   <!-- Fonts: self-hosted Lexend, fetched before the CSS asks for it -->
   <link rel="preload" href="/fonts/lexend-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
 </head>

@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useLayoutEffect, useRef } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import "./Navbar.css";
 import reddarLockup from "../assets/Reddar-red.svg";
@@ -15,12 +15,20 @@ const FAIRCODE_URL = "https://faircodetech.com/";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
+  // A tap before the app loaded may already have opened the menu (script in index.html, bug 070):
+  // start open then, so it does not snap shut. Only on the first page load.
+  const [menuOpen, setMenuOpen] = useState(() =>
+    typeof window !== "undefined" && !window.__navReady &&
+    !!document.querySelector(".navbar-mobile--open")
+  );
   const [activeSection, setActiveSection] = useState(null);
   const navigate = useNavigate();
   const location = useLocation();
   const navRef = useRef(null);
   const onHome = location.pathname === "/";
+
+  // The app now handles the menu; the early script in index.html stops
+  useLayoutEffect(() => { window.__navReady = true; }, []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -150,6 +158,7 @@ export default function Navbar() {
             key={l.key}
             className={cls("navbar-mobile-link", currentSection === l.key)}
             aria-current={currentSection === l.key ? "true" : undefined}
+            data-section={l.href}
             onClick={() => handleNav(l.href)}
           >
             {l.label}
