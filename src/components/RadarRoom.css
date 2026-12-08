@@ -16,6 +16,11 @@
   justify-content: center;
   overflow: hidden;
   background: #111111;
+  /* Content is centred in the space below the fixed navbar. Without this, on short laptop
+     screens (1366x625) the centred block was taller than the room left and the
+     "REDDAR ROOM" label slid up under the navbar (bug 071). */
+  box-sizing: border-box;
+  padding: calc(var(--navbar-height, 75px) + 1.5rem) 0 2.5rem;
 }
 
 .rr-hero-bg {
@@ -92,7 +97,8 @@
 
 .rr-hero-title {
   font-family: var(--font-display);
-  font-size: clamp(3.5rem, 7vw, 7rem);
+  /* Also limited by screen height, so the whole hero fits on short laptop screens (bug 071) */
+  font-size: clamp(3rem, min(7vw, 11.5vh), 7rem);
   color: #fff;
   line-height: 0.95;
   margin-bottom: 1.5rem;
