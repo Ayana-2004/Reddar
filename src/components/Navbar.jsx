@@ -30,6 +30,36 @@ export default function Navbar() {
   // The app now handles the menu; the early script in index.html stops
   useLayoutEffect(() => { window.__navReady = true; }, []);
 
+  // While the menu is open the page behind it must not scroll (bug 073). On iPhones, scrolling
+  // the menu past its end scrolled the page too (older iOS ignores overscroll-behavior), the
+  // Safari toolbar moved, and taps on menu items stopped landing. Only the menu scrolls now.
+  const mobileRef = useRef(null);
+  useEffect(() => {
+    if (!menuOpen) return;
+    const menu = mobileRef.current;
+    const root = document.documentElement;
+    const prevOverflow = root.style.overflow;
+    root.style.overflow = "hidden";
+    let lastY = 0;
+    const onStart = (e) => { lastY = e.touches[0].clientY; };
+    const onMove = (e) => {
+      if (e.touches.length > 1) return; // leave pinch zoom alone
+      const y = e.touches[0].clientY, dy = y - lastY;
+      lastY = y;
+      if (!menu || !menu.contains(e.target)) { e.preventDefault(); return; }
+      const atTop = menu.scrollTop <= 0;
+      const atEnd = menu.scrollTop + menu.clientHeight >= menu.scrollHeight - 1;
+      if ((dy > 0 && atTop) || (dy < 0 && atEnd)) e.preventDefault();
+    };
+    document.addEventListener("touchstart", onStart, { passive: true });
+    document.addEventListener("touchmove", onMove, { passive: false });
+    return () => {
+      root.style.overflow = prevOverflow;
+      document.removeEventListener("touchstart", onStart);
+      document.removeEventListener("touchmove", onMove);
+    };
+  }, [menuOpen]);
+
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener("scroll", onScroll);
@@ -152,7 +182,7 @@ export default function Navbar() {
       </div>
 
       {/* MOBILE MENU */}
-      <div className={`navbar-mobile ${menuOpen ? "navbar-mobile--open" : ""}`}>
+      <div className={`navbar-mobile ${menuOpen ? "navbar-mobile--open" : ""}`} ref={mobileRef}>
         {navLinks.map((l) => (
           <button
             key={l.key}

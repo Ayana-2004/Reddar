@@ -26,8 +26,8 @@
   z-index: 1000;
   transition: background 0.3s, box-shadow 0.3s;
   background: #FFFFFF; /* solid: at 96% the dark sections showed through under the header (bug 058) */
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  /* No backdrop-filter: the background is solid so the blur showed nothing, and on iPhones it
+     made taps on the scrolled menu miss their items (bug 073) */
   box-shadow: 0 1px 0 rgba(0,0,0,0.08);
   box-sizing: border-box;              /* ← FIX: padding included in width */
   overflow: hidden;                    /* ← FIX: nothing bleeds outside navbar */
@@ -35,8 +35,6 @@
 
 .navbar--scrolled {
   background: #FFFFFF;
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
   box-shadow: 0 1px 0 rgba(0,0,0,0.08);
 }
 
