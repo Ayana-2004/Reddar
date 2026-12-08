@@ -341,3 +341,36 @@ a.navbar-mobile-link {
   color: var(--red);
   box-shadow: inset 3px 0 0 var(--red);
 }
+
+/* Bug 071: on 14-inch laptops (a 1920 screen at 150% is a 1280px window, less ~15px of
+   Windows scrollbar) the full row needed 1288px and did not fit: the links were squeezed
+   and "REDDAR ROOM" ran into its neighbours. Links never shrink now, and from 1240 to
+   1439px the spacing is tighter so the whole row fits (same text size).
+   Kept at the end of the file so it wins over the base rules above. */
+.navbar-links > *,
+.navbar-cta,
+.navbar-logo {
+  flex-shrink: 0;
+}
+
+@media (min-width: 1240px) and (max-width: 1439px) {
+  .navbar-inner {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+    gap: 1rem;
+  }
+
+  .navbar-links {
+    gap: 0.1rem;
+  }
+
+  .navbar-link {
+    padding-left: 0.6rem;
+    padding-right: 0.6rem;
+  }
+
+  .navbar-cta {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
