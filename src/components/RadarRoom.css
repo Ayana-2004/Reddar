@@ -267,6 +267,9 @@
   position: relative;
   transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
   -webkit-tap-highlight-color: transparent;
+  /* Column, so the footer can sit at the bottom (bug 072) */
+  display: flex;
+  flex-direction: column;
 }
 
 /* Only cards that open an article react like links. Locked cards used to lift
@@ -374,6 +377,10 @@
   gap: 1rem;
   border-top: 1px solid rgba(0,0,0,0.07);
   padding-top: 1rem;
+  /* Pinned to the bottom of the card: cards in a row are the same height, so the line and
+     "4 min read / Read" sit at the same height on every card, whatever the text length (bug 072) */
+  margin-top: auto;
+  line-height: 20px; /* same height for "Read →" and "Coming soon", so the lines match to the pixel */
 }
 
 .rr-card-time {
